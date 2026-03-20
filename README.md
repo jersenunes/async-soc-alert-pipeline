@@ -1,26 +1,26 @@
 ﻿# async-soc-alert-pipeline
 
-Pipeline assíncrono simples para ingestão e processamento de alertas de segurança (SOC/SOAR) usando `asyncio` e `aiofiles`.
+A simple asynchronous pipeline for ingesting and processing security alerts (SOC/SOAR style) using `asyncio` and `aiofiles`.
 
-## O que o projeto faz
+## What This Project Does
 
-- Lê alertas em JSON a partir de `Inputs/alerts.json`
-- Enfileira os eventos em uma `asyncio.Queue`
-- Processa cada alerta de forma assíncrona
-- Gera um arquivo por alerta em `Alerts/`
-- Salva saída com `id` (UUID) e `timestamp` UTC
+- Reads JSON alerts from `Inputs/alerts.json`
+- Queues events in an `asyncio.Queue`
+- Processes each alert asynchronously
+- Generates one output file per alert in `Alerts/`
+- Stores output with `id` (UUID) and UTC `timestamp`
 
-## Estrutura
+## Project Structure
 
-- `async-alerts-pipeline.py`: script principal
-- `Inputs/alerts.json`: arquivo de entrada (lista de alertas)
-- `Alerts/`: saída processada (arquivos `Alert_<uuid>.json`)
+- `async-alerts-pipeline.py`: main script
+- `Inputs/alerts.json`: input file (list of alerts)
+- `Alerts/`: processed output (`Alert_<uuid>.json` files)
 
-## Pré-requisitos
+## Requirements
 
 - Python 3.11+
 
-## Instalação
+## Installation
 
 ```bash
 python -m venv .venv
@@ -28,17 +28,17 @@ python -m venv .venv
 pip install aiofiles
 ```
 
-## Execução
+## Run
 
 ```bash
 python async-alerts-pipeline.py
 ```
 
-## Formato de entrada
+## Input Format
 
-O arquivo `Inputs/alerts.json` deve conter uma lista JSON (`[]`) de objetos.
+`Inputs/alerts.json` must contain a JSON list (`[]`) of objects.
 
-Exemplo resumido:
+Short example:
 
 ```json
 [
@@ -51,20 +51,20 @@ Exemplo resumido:
 ]
 ```
 
-## Formato de saída
+## Output Format
 
-Para cada alerta de entrada, o script cria `Alerts/Alert_<uuid>.json` com estrutura:
+For each input alert, the script creates `Alerts/Alert_<uuid>.json` with this structure:
 
 ```json
 {
   "id": "<uuid>",
-  "details": { "...": "alerta original" },
+  "details": { "...": "original alert" },
   "timestamp": "2026-03-18T18:55:57.005721+00:00"
 }
 ```
 
-## Observações
+## Notes
 
-- Se o arquivo de entrada não existir, estiver vazio ou inválido, nada é processado.
-- Apenas itens do tipo objeto JSON (`dict`) são enviados para processamento.
-- O diretório `Alerts/` é criado automaticamente, se necessário.
+- If the input file is missing, empty, or invalid, nothing is processed.
+- Only JSON object items (`dict`) are sent to processing.
+- The `Alerts/` directory is created automatically when needed.

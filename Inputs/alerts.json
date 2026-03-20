@@ -1,0 +1,80 @@
+[
+    {
+        "name": "Malware Download",
+        "alert_id": "sumo-1",
+        "severity": "Low",
+        "type": "Malware",
+        "source": "sumologic",
+        "created_at": "2025-08-21T08:11:54Z",
+        "asset": { "device_id": "dev-4421", "hostname": "ENG-DESKTOP-07", "ip": "10.9.5.23" },
+        "indicators": {
+            "ipv4": ["5.6.7.8"],
+            "domains": [],
+            "urls": ["http://cnc.evil.example/ping"],
+            "sha256": []
+        }
+    },
+    {
+        "name": "Malware Download",
+        "alert_id": "sumo-2",
+        "severity": "Low",
+        "type": "Malware",
+        "source": "sumologic",
+        "created_at": "2025-08-21T10:11:54Z",
+        "asset": { "device_id": "dev-4421", "hostname": "ENG-DESKTOP-07", "ip": "10.9.5.23" },
+        "indicators": {
+            "ipv4": ["9.6.7.8"],
+            "domains": [],
+            "urls": ["http://cnc.evil.example/ping"],
+            "sha256": []
+        }
+    },
+    {
+        "name": "Brute Force VPN",
+        "alert_id": "sen-001",
+        "severity": "Low",
+        "source": "sentinel",
+        "type": "CredentialAccess",
+        "created_at": "2025-08-20T14:03:10Z",
+        "asset": { "device_id": "dev-9001", "hostname": "HR-LAPTOP-22", "ip": "10.2.3.44" },
+        "indicators": {
+            "ipv4": ["1.2.3.4"],
+            "domains": ["bad.example.net"],
+            "urls": ["http://bad.example.net/login"],
+            "sha256": ["7b1f4c2d16e0a0b43cbae2f9a9c2dd7e2bb3a0aaad6c0ad66b341f8b7deadbe0"]
+        },
+        "raw": { "provider": "azure", "workspace": "prod", "rule_id": "AZ-CRED-77" }
+    },
+    {
+        "name": "Brute Force VPN",
+        "alert_id": "sen-002",
+        "severity": "Low",
+        "source": "sentinel",
+        "type": "CredentialAccess",
+        "created_at": "2025-08-21T14:03:10Z",
+        "asset": { "device_id": "dev-9001", "hostname": "HR-LAPTOP-22", "ip": "10.2.3.44" },
+        "indicators": {
+            "ipv4": ["1.2.3.4"],
+            "domains": ["bad.example.net"],
+            "urls": ["http://bad.example.net/login"],
+            "sha256": ["7b1f4c2d16e0a0b43cbae2f9a9c2dd7e2bb3a0aaad6c0ad66b341f8b7deadbe0"]
+        },
+        "raw": { "provider": "azure", "workspace": "prod", "rule_id": "AZ-CRED-77" }
+    },
+    {
+        "name": "Brute Force VPN",
+        "alert_id": "sen-003",
+        "severity": "Medium",
+        "source": "sentinel",
+        "type": "CredentialAccess",
+        "created_at": "2025-09-21T14:03:10Z",
+        "asset": { "device_id": "dev-9001", "hostname": "HR-LAPTOP-22", "ip": "10.2.3.44" },
+        "indicators": {
+            "ipv4": ["1.2.3.4"],
+            "domains": ["bad.example.net"],
+            "urls": ["http://bad.example.net/login"],
+            "sha256": ["7b1f4c2d16e0a0b43cbae2f9a9c2dd7e2bb3a0aaad6c0ad66b341f8b7deadbe0"]
+        },
+        "raw": { "provider": "azure", "workspace": "prod", "rule_id": "AZ-CRED-77" }
+    }
+]
